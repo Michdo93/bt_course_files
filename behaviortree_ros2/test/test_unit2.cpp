@@ -83,16 +83,6 @@ public:
     RCLCPP_INFO(this->get_logger(), "This is a tick()-------");
     RCLCPP_INFO(this->get_logger(), "NODE : LASER DATA ===>: '%f' '%f'", data1,
                 data2);
-    // 200 readings, from right to left, from -57 to 57 degress
-    // calculate new velocity cmd
-    float min = 10;
-    float current;
-    for (int i = 0; i < 200; i++) {
-      current = data1;
-      if (current < min) {
-        min = current;
-      }
-    }
 
     std::this_thread::sleep_for(std::chrono::seconds(1));
     return data1 > 3 ? NodeStatus::SUCCESS : NodeStatus::FAILURE;
